@@ -1,0 +1,163 @@
+2025-09-07 12:34:58 - INFO - Competition Agent initialized in sandbox mode
+2025-09-07 12:35:04 - ERROR - Failed to get balance from API
+2025-09-07 12:38:13 - INFO - PPO model loaded successfully
+2025-09-07 12:38:13 - INFO - Competition Agent initialized in sandbox mode
+2025-09-07 12:38:27 - ERROR - Failed to get balance from API
+2025-09-07 12:38:28 - INFO - Found 1 valid tokens from CMC
+2025-09-07 12:38:28 - INFO - Created 0 trading pairs
+2025-09-07 12:55:07 - INFO - PPO model loaded successfully
+2025-09-07 12:55:07 - INFO - Competition Agent initialized in sandbox mode
+2025-09-07 12:55:08 - ERROR - Sandbox portfolio API error: 404 - 404 Client Error: Not Found for url: https://api.sandbox.competitions.recall.network/agent/portfolio
+2025-09-07 12:55:08 - ERROR - Failed to fetch sandbox portfolio
+2025-09-07 12:55:08 - INFO - PPO model loaded successfully
+2025-09-07 12:55:08 - INFO - Competition Agent initialized in competition mode
+2025-09-07 12:55:09 - ERROR - Competition balances API error: 404 - 404 Client Error: Not Found for url: https://api.competitions.recall.network/balances
+2025-09-07 12:55:09 - ERROR - Failed to fetch competition balances
+2025-09-07 12:55:32 - INFO - PPO model loaded successfully
+2025-09-07 12:55:32 - INFO - Competition Agent initialized in sandbox mode
+2025-09-07 12:55:34 - ERROR - Sandbox portfolio API error: 404 - 404 Client Error: Not Found for url: https://api.sandbox.competitions.recall.network/agent/portfolio
+2025-09-07 12:55:34 - WARNING - Failed to fetch sandbox portfolio, using default balance
+2025-09-07 12:55:34 - INFO - Using default sandbox balance: 10,000 USDC on Ethereum
+2025-09-07 12:55:34 - INFO - Retrieved balances for 1 chains
+2025-09-07 12:55:34 - INFO - PPO model loaded successfully
+2025-09-07 12:55:34 - INFO - Competition Agent initialized in competition mode
+2025-09-07 12:55:34 - ERROR - Competition balances API error: 404 - 404 Client Error: Not Found for url: https://api.competitions.recall.network/balances
+2025-09-07 12:55:34 - ERROR - Failed to fetch competition balances - API not available
+2025-09-08 22:53:36 - WARNING - PPO model not found, using rule-based strategy
+2025-09-08 22:53:36 - INFO - Competition Agent initialized in sandbox mode
+2025-09-08 22:53:36 - INFO - Starting Competition Agent...
+2025-09-08 22:53:36 - INFO - Fetching balances...
+2025-09-08 22:53:38 - ERROR - Sandbox portfolio API error: 404 - 404 Client Error: Not Found for url: https://api.sandbox.competitions.recall.network/agent/portfolio
+2025-09-08 22:53:38 - WARNING - Failed to fetch sandbox portfolio, using default balance
+2025-09-08 22:53:38 - INFO - Using default sandbox balance: 10,000 USDC on Ethereum
+2025-09-08 22:53:38 - INFO - Retrieved balances for 1 chains
+2025-09-08 22:53:38 - INFO - Fetching valid tokens from CMC...
+2025-09-08 22:53:39 - INFO - Found 2 valid tokens from CMC
+2025-09-08 22:53:39 - INFO - Creating trading pairs...
+2025-09-08 22:53:39 - INFO - Created 1 trading pairs
+2025-09-08 22:53:39 - INFO - Initialization complete. Starting trading loop...
+2025-09-08 22:53:39 - INFO - Trading 1 pairs across 1 chains
+2025-09-08 22:53:39 - INFO - Starting cycle 1
+2025-09-08 22:53:39 - WARNING - Trade failed: {'success': False, 'error': 'Trade amount 1e-06 USDC below minimum 75.0 USDC', 'status_code': 400, 'skipped': True}
+2025-09-08 22:53:39 - INFO - Cycle completed - Daily PnL: 0.00%, Risk Control: Inactive
+2025-09-08 22:54:47 - INFO - [SAFE EXIT] Signal 2 received. Closing all positions...
+2025-09-08 22:54:47 - INFO - Closing all positions...
+2025-09-08 22:54:47 - INFO - All positions closed
+2025-09-08 22:54:47 - INFO - [SAFE EXIT] Closed all positions to USDC
+2025-09-08 23:35:24 - INFO - Competition Agent initialized in sandbox mode
+2025-09-08 23:35:24 - INFO - Starting Competition Agent...
+2025-09-08 23:35:24 - INFO - Fetching balances...
+2025-09-08 23:35:27 - ERROR - Sandbox portfolio API error: 404 - 404 Client Error: Not Found for url: https://api.sandbox.competitions.recall.network/agent/portfolio
+2025-09-08 23:35:27 - WARNING - Failed to fetch sandbox portfolio, using default balance
+2025-09-08 23:35:27 - INFO - Using default sandbox balance: 10,000 USDC on Ethereum
+2025-09-08 23:35:27 - INFO - Retrieved balances for 1 chains
+2025-09-08 23:35:27 - INFO - Fetching valid tokens from CMC...
+2025-09-08 23:35:28 - INFO - Found 2 valid tokens from CMC
+2025-09-08 23:35:28 - INFO - Creating trading pairs...
+2025-09-08 23:35:28 - INFO - Created 1 trading pairs
+2025-09-08 23:35:28 - INFO - Initialization complete. Starting trading loop...
+2025-09-08 23:35:28 - INFO - Trading 1 pairs across 1 chains
+2025-09-08 23:35:28 - INFO - Starting cycle 1
+2025-09-08 23:35:28 - ERROR - Error getting PPO action: Error: Unexpected observation shape (6,) for Box environment, please use (112,) or (n_env, 112) for the observation shape.
+2025-09-08 23:35:28 - INFO - Cycle completed - Daily PnL: 0.00%, Risk Control: Inactive
+2025-09-08 23:36:28 - INFO - [SAFE EXIT] Signal 2 received. Closing all positions...
+2025-09-08 23:36:28 - INFO - Closing all positions...
+2025-09-08 23:36:28 - INFO - All positions closed
+2025-09-08 23:36:28 - INFO - [SAFE EXIT] Closed all positions to USDC
+2025-09-08 23:37:14 - INFO - Competition Agent initialized in sandbox mode
+2025-09-08 23:37:14 - INFO - Starting Competition Agent...
+2025-09-08 23:37:14 - INFO - Fetching balances...
+2025-09-08 23:37:17 - ERROR - Sandbox portfolio API error: 404 - 404 Client Error: Not Found for url: https://api.sandbox.competitions.recall.network/agent/portfolio
+2025-09-08 23:37:17 - WARNING - Failed to fetch sandbox portfolio, using default balance
+2025-09-08 23:37:17 - INFO - Using default sandbox balance: 10,000 USDC on Ethereum
+2025-09-08 23:37:17 - INFO - Retrieved balances for 1 chains
+2025-09-08 23:37:17 - INFO - Fetching valid tokens from CMC...
+2025-09-08 23:37:20 - INFO - Found 2 valid tokens from CMC
+2025-09-08 23:37:20 - INFO - Creating trading pairs...
+2025-09-08 23:37:20 - INFO - Created 1 trading pairs
+2025-09-08 23:37:20 - INFO - Initialization complete. Starting trading loop...
+2025-09-08 23:37:20 - INFO - Trading 1 pairs across 1 chains
+2025-09-08 23:37:20 - INFO - Starting cycle 1
+2025-09-08 23:37:20 - INFO - Cycle completed - Daily PnL: 0.00%, Risk Control: Inactive
+2025-09-08 23:38:16 - INFO - [SAFE EXIT] Signal 2 received. Closing all positions...
+2025-09-08 23:38:16 - INFO - Closing all positions...
+2025-09-08 23:38:16 - INFO - All positions closed
+2025-09-08 23:38:16 - INFO - [SAFE EXIT] Closed all positions to USDC
+2025-09-08 23:51:12 - INFO - Competition Agent initialized in sandbox mode
+2025-09-08 23:51:12 - INFO - Starting Competition Agent...
+2025-09-08 23:51:12 - INFO - Fetching balances...
+2025-09-08 23:51:13 - ERROR - Sandbox portfolio API error: 404 - 404 Client Error: Not Found for url: https://api.sandbox.competitions.recall.network/agent/portfolio
+2025-09-08 23:51:13 - WARNING - Failed to fetch sandbox portfolio, using default balance
+2025-09-08 23:51:13 - INFO - Using default sandbox balance: 10,000 USDC on Ethereum
+2025-09-08 23:51:13 - INFO - Retrieved balances for 1 chains
+2025-09-08 23:51:13 - INFO - Fetching OHLCV from Binance...
+2025-09-08 23:51:13 - ERROR - Fatal error in competition agent: 'CompetitionAgent' object has no attribute '_load_market_data'
+2025-09-08 23:52:07 - INFO - Competition Agent initialized in sandbox mode
+2025-09-08 23:52:07 - INFO - Starting Competition Agent...
+2025-09-08 23:52:07 - INFO - Fetching balances...
+2025-09-08 23:52:08 - ERROR - Sandbox portfolio API error: 404 - 404 Client Error: Not Found for url: https://api.sandbox.competitions.recall.network/agent/portfolio
+2025-09-08 23:52:08 - WARNING - Failed to fetch sandbox portfolio, using default balance
+2025-09-08 23:52:08 - INFO - Using default sandbox balance: 10,000 USDC on Ethereum
+2025-09-08 23:52:08 - INFO - Retrieved balances for 1 chains
+2025-09-08 23:52:08 - INFO - Fetching OHLCV from Binance...
+2025-09-08 23:52:08 - INFO - Fetching OHLCV from Binance for symbols: ETHUSDT, BTCUSDT, SOLUSDT, ARBUSDT, MATICUSDT, UNIUSDT, LINKUSDT
+2025-09-08 23:52:11 - INFO - Creating trading pairs...
+2025-09-08 23:52:11 - INFO - Created 7 trading pairs
+2025-09-08 23:52:11 - INFO - Initialization complete. Starting trading loop...
+2025-09-08 23:52:11 - INFO - Trading 7 pairs across 1 chains
+2025-09-08 23:52:11 - INFO - Starting cycle 1
+2025-09-08 23:52:11 - INFO - Fetching OHLCV from Binance for symbols: ETHUSDT, BTCUSDT, SOLUSDT, ARBUSDT, MATICUSDT, UNIUSDT, LINKUSDT
+2025-09-08 23:52:29 - INFO - Cycle completed - Daily PnL: 0.00%, Risk Control: Inactive
+2025-09-08 23:57:29 - INFO - Starting cycle 2
+2025-09-08 23:57:29 - INFO - Fetching OHLCV from Binance for symbols: ETHUSDT, BTCUSDT, SOLUSDT, ARBUSDT, MATICUSDT, UNIUSDT, LINKUSDT
+2025-09-08 23:57:33 - INFO - Cycle completed - Daily PnL: 0.00%, Risk Control: Inactive
+2025-09-09 00:02:33 - INFO - Starting cycle 3
+2025-09-09 00:02:33 - INFO - Fetching OHLCV from Binance for symbols: ETHUSDT, BTCUSDT, SOLUSDT, ARBUSDT, MATICUSDT, UNIUSDT, LINKUSDT
+2025-09-09 00:02:38 - INFO - Cycle completed - Daily PnL: 0.00%, Risk Control: Inactive
+2025-09-09 00:03:06 - INFO - [SAFE EXIT] Signal 2 received. Closing all positions...
+2025-09-09 00:03:06 - INFO - Closing all positions...
+2025-09-09 00:03:06 - INFO - All positions closed
+2025-09-09 00:03:06 - INFO - [SAFE EXIT] Closed all positions to USDC. Final Balance: 10000.00 USDC
+2025-09-09 00:18:26 - INFO - PPO model loaded successfully from enhanced_ppo_model_binance_tpsl_safeexit_100k.zip
+2025-09-09 00:18:26 - INFO - Competition Agent initialized in sandbox mode
+2025-09-09 00:18:26 - INFO - Starting Competition Agent...
+2025-09-09 00:18:26 - INFO - Fetching balances...
+2025-09-09 00:18:27 - ERROR - Sandbox portfolio API error: 404 - 404 Client Error: Not Found for url: https://api.sandbox.competitions.recall.network/agent/portfolio
+2025-09-09 00:18:27 - WARNING - Failed to fetch sandbox portfolio, using default balance
+2025-09-09 00:18:27 - INFO - Using default sandbox balance: 10,000 USDC on Ethereum
+2025-09-09 00:18:27 - INFO - Retrieved balances for 1 chains
+2025-09-09 00:18:27 - INFO - Fetching OHLCV from Binance...
+2025-09-09 00:18:27 - INFO - Fetching OHLCV from Binance for symbols: ETHUSDT, BTCUSDT, SOLUSDT, ARBUSDT, MATICUSDT, UNIUSDT, LINKUSDT
+2025-09-09 00:18:33 - INFO - Creating trading pairs...
+2025-09-09 00:18:33 - INFO - Created 7 trading pairs
+2025-09-09 00:18:33 - INFO - Initialization complete. Starting trading loop...
+2025-09-09 00:18:33 - INFO - Trading 7 pairs across 1 chains
+2025-09-09 00:18:33 - INFO - Starting cycle 1
+2025-09-09 00:18:33 - INFO - Fetching OHLCV from Binance for symbols: ETHUSDT, BTCUSDT, SOLUSDT, ARBUSDT, MATICUSDT, UNIUSDT, LINKUSDT
+2025-09-09 00:18:37 - INFO - Cycle completed - Daily PnL: 0.00%, Risk Control: Inactive
+2025-09-09 00:21:25 - INFO - [SAFE EXIT] Signal 2 received. Closing all positions...
+2025-09-09 00:21:25 - INFO - Closing all positions...
+2025-09-09 00:21:25 - INFO - All positions closed
+2025-09-09 00:21:25 - INFO - [SAFE EXIT] Closed all positions to USDC. Final Balance: 10000.00 USDC
+2025-09-09 00:36:56 - INFO - PPO model loaded successfully from enhanced_ppo_model_binance_tpsl_safeexit_100k.zip
+2025-09-09 00:36:56 - INFO - Competition Agent initialized in sandbox mode
+2025-09-09 00:36:56 - INFO - Starting Competition Agent...
+2025-09-09 00:36:56 - INFO - Fetching balances...
+2025-09-09 00:36:56 - INFO - Sandbox mode — using default test balance
+2025-09-09 00:36:57 - ERROR - Sandbox portfolio API error: 404 - 404 Client Error: Not Found for url: https://api.sandbox.competitions.recall.network/agent/portfolio
+2025-09-09 00:36:57 - WARNING - Sandbox portfolio not available, fallback to 10,000 USDC on Ethereum
+2025-09-09 00:36:57 - INFO - Using default sandbox balance: 10,000 USDC on Ethereum
+2025-09-09 00:36:57 - INFO - Retrieved balances for 1 chains
+2025-09-09 00:36:57 - INFO - Fetching OHLCV from Binance...
+2025-09-09 00:36:57 - INFO - Fetching OHLCV from Binance for symbols: ETHUSDT, BTCUSDT, SOLUSDT, ARBUSDT, MATICUSDT, UNIUSDT, LINKUSDT
+2025-09-09 00:36:59 - INFO - Creating trading pairs...
+2025-09-09 00:36:59 - INFO - Created 7 trading pairs
+2025-09-09 00:36:59 - INFO - Initialization complete. Starting trading loop...
+2025-09-09 00:36:59 - INFO - Trading 7 pairs across 1 chains
+2025-09-09 00:36:59 - INFO - Starting cycle 1
+2025-09-09 00:36:59 - INFO - Fetching OHLCV from Binance for symbols: ETHUSDT, BTCUSDT, SOLUSDT, ARBUSDT, MATICUSDT, UNIUSDT, LINKUSDT
+2025-09-09 00:37:03 - INFO - Cycle completed - Daily PnL: 0.00%, Risk Control: Inactive
+2025-09-09 00:39:49 - INFO - [SAFE EXIT] Signal 2 received. Closing all positions...
+2025-09-09 00:39:49 - INFO - Closing all positions...
+2025-09-09 00:39:49 - INFO - All positions closed
+2025-09-09 00:39:49 - INFO - [SAFE EXIT] Closed all positions to USDC. Final Balance: 10000.00 USDC

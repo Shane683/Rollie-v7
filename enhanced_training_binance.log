@@ -1,0 +1,101 @@
+2025-09-08 00:13:48,568 - INFO - Starting Enhanced Multi-Token PPO Training with Binance Data - 500k Timesteps
+2025-09-08 00:13:48,568 - INFO - ================================================================================
+2025-09-08 00:13:48,569 - INFO - Symbols: ETH, BTC, SOL, ARB, MATIC, UNI, LINK
+2025-09-08 00:13:48,569 - INFO - Timesteps: 500,000
+2025-09-08 00:13:48,570 - INFO - Model path: enhanced_ppo_model_binance.zip
+2025-09-08 00:13:48,570 - INFO - Checkpoint frequency: 100,000 steps
+2025-09-08 00:13:48,570 - INFO - Data source: Binance API (Public - No authentication required)
+2025-09-08 00:13:48,570 - INFO - BinanceDataFetcher initialized
+2025-09-08 00:13:48,570 - INFO - MultiTokenRewardFunction initialized
+2025-09-08 00:13:48,571 - INFO - MultiTokenTradingEnv initialized for 7 symbols
+2025-09-08 00:13:48,571 - INFO - EnhancedBinancePPOTrainer initialized for 7 symbols
+2025-09-08 00:13:48,571 - INFO - Training for 500,000 timesteps with checkpoints every 100,000 steps
+2025-09-08 00:13:48,571 - INFO - Starting training...
+2025-09-08 00:13:48,571 - INFO - Starting multi-token PPO training for 500,000 timesteps with Binance data...
+2025-09-08 00:13:50,171 - INFO - Loading market data for multi-token environment...
+2025-09-08 00:13:50,172 - INFO - Fetching OHLCV data for 7 tokens over 90 days from Binance API
+2025-09-08 00:13:50,172 - INFO - Fetching data for ETH (ETHUSDT)...
+2025-09-08 00:13:50,172 - INFO - Requesting 1000 data points for ETHUSDT from Binance API
+2025-09-08 00:13:50,484 - INFO - Successfully fetched 1000 OHLCV points for ETHUSDT from Binance API
+2025-09-08 00:13:50,484 - INFO - Successfully fetched 1000 OHLCV points for ETH from Binance API
+2025-09-08 00:13:50,486 - INFO - Fetching data for BTC (BTCUSDT)...
+2025-09-08 00:13:50,486 - INFO - Requesting 1000 data points for BTCUSDT from Binance API
+2025-09-08 00:13:50,718 - INFO - Successfully fetched 1000 OHLCV points for BTCUSDT from Binance API
+2025-09-08 00:13:50,719 - INFO - Successfully fetched 1000 OHLCV points for BTC from Binance API
+2025-09-08 00:13:50,720 - INFO - Fetching data for SOL (SOLUSDT)...
+2025-09-08 00:13:50,720 - INFO - Requesting 1000 data points for SOLUSDT from Binance API
+2025-09-08 00:13:50,970 - INFO - Successfully fetched 1000 OHLCV points for SOLUSDT from Binance API
+2025-09-08 00:13:50,971 - INFO - Successfully fetched 1000 OHLCV points for SOL from Binance API
+2025-09-08 00:13:50,971 - INFO - Fetching data for ARB (ARBUSDT)...
+2025-09-08 00:13:50,971 - INFO - Requesting 1000 data points for ARBUSDT from Binance API
+2025-09-08 00:13:51,216 - INFO - Successfully fetched 1000 OHLCV points for ARBUSDT from Binance API
+2025-09-08 00:13:51,217 - INFO - Successfully fetched 1000 OHLCV points for ARB from Binance API
+2025-09-08 00:13:51,217 - INFO - Fetching data for MATIC (MATICUSDT)...
+2025-09-08 00:13:51,217 - INFO - Requesting 1000 data points for MATICUSDT from Binance API
+2025-09-08 00:13:51,740 - INFO - Successfully fetched 1000 OHLCV points for MATICUSDT from Binance API
+2025-09-08 00:13:51,741 - INFO - Successfully fetched 1000 OHLCV points for MATIC from Binance API
+2025-09-08 00:13:51,741 - INFO - Fetching data for UNI (UNIUSDT)...
+2025-09-08 00:13:51,741 - INFO - Requesting 1000 data points for UNIUSDT from Binance API
+2025-09-08 00:13:51,954 - INFO - Successfully fetched 1000 OHLCV points for UNIUSDT from Binance API
+2025-09-08 00:13:51,955 - INFO - Successfully fetched 1000 OHLCV points for UNI from Binance API
+2025-09-08 00:13:51,955 - INFO - Fetching data for LINK (LINKUSDT)...
+2025-09-08 00:13:51,955 - INFO - Requesting 1000 data points for LINKUSDT from Binance API
+2025-09-08 00:13:52,443 - INFO - Successfully fetched 1000 OHLCV points for LINKUSDT from Binance API
+2025-09-08 00:13:52,445 - INFO - Successfully fetched 1000 OHLCV points for LINK from Binance API
+2025-09-08 00:13:52,583 - INFO - Normalized data for 7 tokens
+2025-09-08 00:13:52,583 - INFO - Successfully fetched data for 7 tokens from Binance API
+2025-09-08 00:13:52,591 - INFO - Calculated technical indicators for 1000 data points
+2025-09-08 00:13:52,599 - INFO - Calculated technical indicators for 1000 data points
+2025-09-08 00:13:52,604 - INFO - Calculated technical indicators for 1000 data points
+2025-09-08 00:13:52,611 - INFO - Calculated technical indicators for 1000 data points
+2025-09-08 00:13:52,622 - INFO - Calculated technical indicators for 9703 data points
+2025-09-08 00:13:52,628 - INFO - Calculated technical indicators for 1000 data points
+2025-09-08 00:13:52,633 - INFO - Calculated technical indicators for 1000 data points
+2025-09-08 00:13:52,635 - INFO - Normalized data for ETH
+2025-09-08 00:13:52,639 - INFO - Normalized data for BTC
+2025-09-08 00:13:52,640 - INFO - Normalized data for SOL
+2025-09-08 00:13:52,642 - INFO - Normalized data for ARB
+2025-09-08 00:13:52,648 - INFO - Normalized data for MATIC
+2025-09-08 00:13:52,650 - INFO - Normalized data for UNI
+2025-09-08 00:13:52,652 - INFO - Normalized data for LINK
+2025-09-08 00:13:52,652 - INFO - Loaded market data. Max steps: 999
+2025-09-08 00:26:48,373 - INFO - Binance checkpoint saved at step 100000
+2025-09-08 00:26:48,375 - INFO - Training log saved to training_log_binance_step_100000.csv
+2025-09-08 00:37:47,822 - INFO - Binance checkpoint saved at step 200000
+2025-09-08 00:37:47,823 - INFO - Training log saved to training_log_binance_step_200000.csv
+2025-09-08 00:44:53,157 - INFO - Binance checkpoint saved at step 300000
+2025-09-08 00:44:53,157 - INFO - Training log saved to training_log_binance_step_300000.csv
+2025-09-08 00:54:59,715 - INFO - Binance checkpoint saved at step 400000
+2025-09-08 00:54:59,716 - INFO - Training log saved to training_log_binance_step_400000.csv
+2025-09-08 01:04:19,389 - INFO - Binance checkpoint saved at step 500000
+2025-09-08 01:04:19,390 - INFO - Training log saved to training_log_binance_step_500000.csv
+2025-09-08 01:04:26,372 - INFO - Final model saved to enhanced_ppo_model_binance.zip
+2025-09-08 01:04:26,373 - INFO - Training log saved to training_log_binance.csv
+2025-09-08 01:04:26,374 - INFO - PnL log saved to training_pnl_log_binance.csv
+2025-09-08 01:04:26,374 - INFO - Training completed in 0.84 hours
+2025-09-08 01:04:26,374 - INFO - Running backtest...
+2025-09-08 01:04:26,374 - INFO - Running backtest from 2025-06-10 to 2025-09-08
+2025-09-08 01:04:26,375 - INFO - Starting backtest for 999 steps
+2025-09-08 01:04:26,379 - INFO - Backtest Step 0: Action=2, Reward=0.0000, Portfolio=$10000.00, Trades=0
+2025-09-08 01:04:26,559 - INFO - Backtest Step 100: Action=2, Reward=-0.0000, Portfolio=$10000.00, Trades=0
+2025-09-08 01:04:26,743 - INFO - Backtest Step 200: Action=2, Reward=-0.0000, Portfolio=$10000.00, Trades=0
+2025-09-08 01:04:26,923 - INFO - Backtest Step 300: Action=2, Reward=-0.0000, Portfolio=$10000.00, Trades=0
+2025-09-08 01:04:27,107 - INFO - Backtest Step 400: Action=2, Reward=-0.0001, Portfolio=$10000.00, Trades=0
+2025-09-08 01:04:27,286 - INFO - Backtest Step 500: Action=2, Reward=-0.0000, Portfolio=$10000.00, Trades=0
+2025-09-08 01:04:27,451 - INFO - Backtest Step 600: Action=2, Reward=-0.0000, Portfolio=$10000.00, Trades=0
+2025-09-08 01:04:27,623 - INFO - Backtest Step 700: Action=2, Reward=-0.0000, Portfolio=$10000.00, Trades=0
+2025-09-08 01:04:27,791 - INFO - Backtest Step 800: Action=2, Reward=-0.0000, Portfolio=$10000.00, Trades=0
+2025-09-08 01:04:27,960 - INFO - Backtest Step 900: Action=2, Reward=-0.0000, Portfolio=$10000.00, Trades=0
+2025-09-08 01:04:28,130 - ERROR - Error calculating backtest metrics: unhashable type: 'numpy.ndarray'
+2025-09-08 01:04:28,132 - INFO - Backtest results saved to backtest_results_binance.md
+2025-09-08 01:04:28,132 - INFO - Backtest Results:
+2025-09-08 01:04:28,133 - ERROR - Error during backtest: 'total_pnl_pct'
+2025-09-08 01:04:28,133 - INFO - ================================================================================
+2025-09-08 01:04:28,133 - INFO - TRAINING COMPLETED SUCCESSFULLY!
+2025-09-08 01:04:28,133 - INFO - ================================================================================
+2025-09-08 01:04:28,134 - INFO - Model saved as: enhanced_ppo_model_binance.zip
+2025-09-08 01:04:28,134 - INFO - Training log: training_log_binance.csv
+2025-09-08 01:04:28,134 - INFO - PnL log: training_pnl_log_binance.csv
+2025-09-08 01:04:28,134 - INFO - Backtest results: backtest_results_binance.md
+2025-09-08 01:04:28,134 - INFO - Checkpoints saved in: ./checkpoints/
+2025-09-08 01:04:28,134 - INFO - ================================================================================
