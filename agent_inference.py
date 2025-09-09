@@ -28,12 +28,16 @@ load_dotenv()
 # Token symbol mapping for Binance pairs
 TOKEN_SYMBOL_MAP = {
     "ETH": "ETHUSDT",
-    "BTC": "BTCUSDT", 
+    "WETH": "ETHUSDT",   # map WETH sang ETH
+    "BTC": "BTCUSDT",
+    "WBTC": "BTCUSDT",   # map WBTC sang BTC
     "SOL": "SOLUSDT",
     "ARB": "ARBUSDT",
     "MATIC": "MATICUSDT",
     "UNI": "UNIUSDT",
     "LINK": "LINKUSDT",
+    "USDC": "USDCUSDT",   # hỗ trợ balances USDC
+    "USDBC": "USDCUSDT",
 }
 
 # Add current directory to path

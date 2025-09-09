@@ -354,3 +354,22 @@
 2025-09-09 23:40:37 - WARNING - No trading pairs created from balances, adding default ETHUSDT pair
 2025-09-09 23:40:37 - INFO - Created default trading pair: USDC-ETH on evm (Binance: ETHUSDT)
 2025-09-09 23:40:37 - INFO - Created 1 trading pairs
+2025-09-10 00:44:17 - INFO - PPO model loaded successfully from enhanced_ppo_model_binance_tpsl_safeexit_100k.zip
+2025-09-10 00:44:17 - INFO - Competition Agent initialized in competition mode
+2025-09-10 00:44:17 - INFO - Starting Competition Agent...
+2025-09-10 00:44:17 - INFO - Fetching balances...
+2025-09-10 00:44:17 - INFO - Competition mode — fetching live balances from Recall API
+2025-09-10 00:44:20 - INFO - [BALANCES] Chain=evm | Balance=19999.971562336803 USDC
+2025-09-10 00:44:20 - INFO - [BALANCES] Chain=evm | Token=WETH | Amount=1.885827258377e-06
+2025-09-10 00:44:20 - INFO - [BALANCES] Chain=evm | Token=WBTC | Amount=7.730665652481e-08
+2025-09-10 00:44:20 - INFO - [BALANCES] Chain=evm | Token=USDBC | Amount=5000.0
+2025-09-10 00:44:20 - INFO - [BALANCES] Chain=svm | Balance=5000.0 USDC
+2025-09-10 00:44:20 - INFO - [BALANCES] Total Value: 24999.971562336803 USDC (agent=660d9d72-3316-4cb3-a702-a2db391d165d)
+2025-09-10 00:44:20 - INFO - Retrieved balances for 2 chains
+2025-09-10 00:44:20 - INFO - Fetching OHLCV from Binance...
+2025-09-10 00:44:20 - INFO - Fetching OHLCV from Binance for symbols: ETHUSDT, ETHUSDT, BTCUSDT, BTCUSDT, SOLUSDT, ARBUSDT, MATICUSDT, UNIUSDT, LINKUSDT, USDCUSDT, USDCUSDT
+2025-09-10 00:44:23 - INFO - Creating trading pairs...
+2025-09-10 00:44:23 - INFO - Created trading pair: USDC-WETH on evm (Binance: ETHUSDT)
+2025-09-10 00:44:23 - INFO - Created trading pair: USDC-WBTC on evm (Binance: BTCUSDT)
+2025-09-10 00:44:23 - INFO - Created trading pair: USDC-USDBC on evm (Binance: USDCUSDT)
+2025-09-10 00:44:23 - INFO - Created 3 trading pairs
