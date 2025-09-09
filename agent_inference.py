@@ -20,9 +20,21 @@ import pandas as pd
 from dotenv import load_dotenv
 import signal
 import torch
+from stable_baselines3 import PPO
 
 # Load environment variables
 load_dotenv()
+
+# Token symbol mapping for Binance pairs
+TOKEN_SYMBOL_MAP = {
+    "ETH": "ETHUSDT",
+    "BTC": "BTCUSDT", 
+    "SOL": "SOLUSDT",
+    "ARB": "ARBUSDT",
+    "MATIC": "MATICUSDT",
+    "UNI": "UNIUSDT",
+    "LINK": "LINKUSDT",
+}
 
 # Add current directory to path
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
@@ -83,10 +95,9 @@ class ChainBalance:
     token_balances: Dict[str, float]
 
 class CompetitionAgent:
-    """Competition-ready trading agent with full Recall compliance"""
+    """Competition-ready trading agent with full Recall compliance (competition mode only)"""
     
-    def __init__(self, mode: str = 'sandbox'):
-        self.mode = mode
+    def __init__(self):
         self.config = Config()
         self.trading_api = RecallTradingAPI()
         self.data_fetcher = BinanceDataFetcher()
@@ -117,7 +128,7 @@ class CompetitionAgent:
         self.ppo_model = None
         self.load_ppo_model()
         
-        logger.info(f"Competition Agent initialized in {mode} mode")
+        logger.info("Competition Agent initialized in competition mode")
         # Register safe-exit signal handlers
         try:
             signal.signal(signal.SIGINT, self._handle_safe_exit)
@@ -127,8 +138,27 @@ class CompetitionAgent:
 
     def _load_market_data(self):
         try:
-            logger.info("Fetching OHLCV from Binance for symbols: " + ", ".join([s+"USDT" for s in self.symbols]))
-            raw = self.data_fetcher.fetch_ohlcv_data(self.symbols, days=90)
+            # Get unique binance symbols from trading pairs
+            binance_symbols = []
+            if hasattr(self, 'trading_pairs') and self.trading_pairs:
+                binance_symbols = list(set(pair.get('binance_symbol', '') for pair in self.trading_pairs))
+                binance_symbols = [s for s in binance_symbols if s]  # Remove empty strings
+            else:
+                # Fallback to default symbols if no trading pairs yet
+                binance_symbols = list(TOKEN_SYMBOL_MAP.values())
+            
+            logger.info("Fetching OHLCV from Binance for symbols: " + ", ".join(binance_symbols))
+            
+            # Convert binance symbols back to base symbols for the fetcher
+            base_symbols = []
+            for binance_sym in binance_symbols:
+                # Find the base symbol from the mapping
+                for base_sym, binance_pair in TOKEN_SYMBOL_MAP.items():
+                    if binance_pair == binance_sym:
+                        base_symbols.append(base_sym)
+                        break
+            
+            raw = self.data_fetcher.fetch_ohlcv_data(base_symbols, days=90)
             data_with_ind = {}
             for sym, df in raw.items():
                 data_with_ind[sym] = self.data_fetcher.calculate_technical_indicators(df)
@@ -163,7 +193,7 @@ class CompetitionAgent:
                 })
 
         feature_idx = 0
-        for symbol in self.symbols:
+        for symbol in symbols_to_use:
             data = current_data[symbol]
             # price, volume
             obs[feature_idx] = float(data.get('close_norm', 0.5))
@@ -202,11 +232,10 @@ class CompetitionAgent:
         """Load the trained PPO model"""
         try:
             model_path = "enhanced_ppo_model_binance_tpsl_safeexit_100k.zip"
-            from stable_baselines3 import PPO
             if not os.path.exists(model_path):
                 logger.error("PPO model not found at enhanced_ppo_model_binance_tpsl_safeexit_100k.zip. Exiting.")
                 sys.exit(1)
-            self.ppo_model = PPO.load(model_path)
+                self.ppo_model = PPO.load(model_path)
             logger.info("PPO model loaded successfully from enhanced_ppo_model_binance_tpsl_safeexit_100k.zip")
         except Exception as e:
             logger.error(f"Failed to load PPO model: {e}")
@@ -214,36 +243,31 @@ class CompetitionAgent:
             sys.exit(1)
     
     def get_competition_balance(self) -> Dict[str, ChainBalance]:
-        """Get balance from Recall API based on mode"""
+        """Get balance from Recall API (competition mode only)"""
         try:
             chain_balances = {}
-            
-            if self.mode == 'sandbox':
-                logger.info("Sandbox mode — using default test balance")
-                # Try sandbox portfolio endpoint
-                response = self.get_sandbox_portfolio()
-                if response:
-                    chain_balances = self.parse_sandbox_portfolio(response)
-                    logger.info("Sandbox portfolio fetched successfully")
+            logger.info("Competition mode — fetching live balances from Recall API")
+            response = self.get_competition_balances_raw()
+            if response:
+                chain_balances = self.parse_competition_portfolio(response)
+                if chain_balances:
+                    # Log each chain balance and all tokens
+                    for chain_name, cb in chain_balances.items():
+                        logger.info(f"[BALANCES] Chain={chain_name} | Balance={cb.usdc_balance} USDC")
+                        # Log all tokens in this chain
+                        for token_symbol, token_amount in cb.token_balances.items():
+                            logger.info(f"[BALANCES] Chain={chain_name} | Token={token_symbol} | Amount={token_amount}")
+                    
+                    # Calculate total value and log final summary
+                    total_value = sum(cb.usdc_balance for cb in chain_balances.values())
+                    agent_id = response.get("agentId", "n/a")
+                    logger.info(f"[BALANCES] Total Value: {total_value} USDC (agent={agent_id})")
                 else:
-                    logger.warning("Sandbox portfolio not available, fallback to 10,000 USDC on Ethereum")
-                    chain_balances['ethereum'] = ChainBalance(
-                        chain='ethereum',
-                        usdc_balance=10000.0,
-                        token_balances={}
-                    )
-                    logger.info("Using default sandbox balance: 10,000 USDC on Ethereum")
-            
-            elif self.mode == 'competition':
-                logger.info("Competition mode — using live multi-chain balances from Recall API")
-                # Competition mode: Use /balances endpoint
-                response = self.get_competition_balances()
-                if response:
-                    chain_balances = self.parse_competition_balances(response)
-                    logger.info(f"Competition balances fetched successfully for {len(chain_balances)} chains")
-                else:
-                    logger.error("Failed to fetch competition balances - API not available")
+                    logger.error("Competition balances parsed empty. Exiting.")
                     sys.exit(1)
+            else:
+                logger.error("Competition balances API error. Exiting.")
+                sys.exit(1)
             
             self.chain_balances = chain_balances
             logger.info(f"Retrieved balances for {len(chain_balances)} chains")
@@ -253,135 +277,75 @@ class CompetitionAgent:
             logger.error(f"Error getting balance: {e}")
             return {}
     
-    def get_sandbox_portfolio(self) -> Optional[Dict]:
-        """Get sandbox portfolio from /agent/portfolio endpoint"""
+    # Sandbox removed
+    
+    def get_competition_balances_raw(self) -> Optional[Dict]:
+        """Get competition balances from /api/agent/balances endpoint"""
         try:
-            url = f"{self.trading_api.base_url}/agent/portfolio"
+            url = "https://api.competitions.recall.network/api/agent/balances"
             headers = {
                 'Authorization': f'Bearer {self.trading_api.api_key}',
-                'Content-Type': 'application/json'
+                'Accept': 'application/json'
             }
-            
             response = requests.get(url, headers=headers, timeout=10)
-            response.raise_for_status()
-            
-            return response.json()
-            
-        except requests.exceptions.RequestException as e:
-            logger.error(f"Sandbox portfolio API error: {e.response.status_code if hasattr(e, 'response') else 'Unknown'} - {e}")
-            return None
-        except Exception as e:
-            logger.error(f"Error fetching sandbox portfolio: {e}")
-            return None
-    
-    def get_competition_balances(self) -> Optional[Dict]:
-        """Get competition balances from /balances endpoint"""
-        try:
-            # Use competition URL for competition mode
-            competition_url = "https://api.competitions.recall.network"
-            url = f"{competition_url}/balances"
-            headers = {
-                'Authorization': f'Bearer {self.trading_api.api_key}',
-                'Content-Type': 'application/json'
-            }
-            
-            response = requests.get(url, headers=headers, timeout=10)
-            response.raise_for_status()
-            
-            return response.json()
-            
-        except requests.exceptions.RequestException as e:
-            logger.error(f"Competition balances API error: {e.response.status_code if hasattr(e, 'response') else 'Unknown'} - {e}")
-            return None
-        except Exception as e:
-            logger.error(f"Error fetching competition balances: {e}")
-            return None
-    
-    def parse_sandbox_portfolio(self, response: Dict) -> Dict[str, ChainBalance]:
-        """Parse sandbox portfolio response"""
-        try:
-            chain_balances = {}
-            
-            # Parse sandbox portfolio response
-            if 'portfolio' in response:
-                portfolio = response['portfolio']
-                
-                # Look for USDC balance on Ethereum
-                usdc_balance = 0.0
-                token_balances = {}
-                
-                if 'tokens' in portfolio:
-                    for token in portfolio['tokens']:
-                        if isinstance(token, dict):
-                            symbol = token.get('symbol', '')
-                            balance = float(token.get('balance', 0))
-                            chain = token.get('chain', 'ethereum')
-                            
-                            if 'USDC' in symbol.upper():
-                                usdc_balance = balance
-                            else:
-                                token_balances[symbol] = balance
-                
-                # Default to 10,000 USDC if no balance found
-                if usdc_balance == 0.0:
-                    usdc_balance = 10000.0
-                    logger.info("Using default sandbox balance: 10,000 USDC on Ethereum")
-                
-                chain_balances['ethereum'] = ChainBalance(
-                    chain='ethereum',
-                    usdc_balance=usdc_balance,
-                    token_balances=token_balances
-                )
-            
-            return chain_balances
-            
-        except Exception as e:
-            logger.error(f"Error parsing sandbox portfolio: {e}")
-            return {}
-    
-    def parse_competition_balances(self, response: Dict) -> Dict[str, ChainBalance]:
-        """Parse competition balances response"""
-        try:
-            chain_balances = {}
-            
-            # Parse competition balances response
-            if 'balances' in response:
-                balance_data = response['balances']
-            elif 'data' in response:
-                balance_data = response['data']
+            if response.status_code == 200:
+                return response.json()
             else:
-                balance_data = response
-            
-            # Process each chain
-            for chain, chain_data in balance_data.items():
-                if isinstance(chain_data, dict):
-                    usdc_balance = 0.0
-                    token_balances = {}
-                    
-                    for token, balance_info in chain_data.items():
-                        if isinstance(balance_info, dict):
-                            balance = float(balance_info.get('balance', 0))
-                            if 'USDC' in token.upper():
-                                usdc_balance = balance
-                            else:
-                                token_balances[token] = balance
-                        else:
-                            balance = float(balance_info)
-                            if 'USDC' in token.upper():
-                                usdc_balance = balance
-                            else:
-                                token_balances[token] = balance
-                    
+                logger.error(f"Competition balance fetch failed: {response.status_code} {response.text}")
+                sys.exit(1)
+        except requests.exceptions.RequestException as e:
+            logger.error(f"Competition portfolio API error: {e.response.status_code if hasattr(e, 'response') else 'Unknown'} - {e}")
+            sys.exit(1)
+    
+    # Sandbox parsing removed
+    
+    def parse_competition_portfolio(self, response: Dict) -> Dict[str, ChainBalance]:
+        """Parse competition portfolio response into per-chain USDC and token balances."""
+        try:
+            chain_to_usdc: Dict[str, float] = {}
+            chain_to_tokens: Dict[str, Dict[str, float]] = {}
+
+            # Parse according to Recall docs: data.get("balances", [])
+            balances = response.get("balances", [])
+            agent_id = response.get("agentId", "n/a")
+
+            for balance_item in balances:
+                if not isinstance(balance_item, dict):
+                    continue
+                symbol = str(balance_item.get('symbol', '')).upper()
+                amount = float(balance_item.get('amount', 0) or 0)
+                chain = str(balance_item.get('chain', 'ethereum')).lower()
+
+                if chain not in chain_to_usdc:
+                    chain_to_usdc[chain] = 0.0
+                if chain not in chain_to_tokens:
+                    chain_to_tokens[chain] = {}
+
+                if symbol == 'USDC':
+                    chain_to_usdc[chain] += amount
+                else:
+                    chain_to_tokens[chain][symbol] = amount
+
+            chain_balances: Dict[str, ChainBalance] = {}
+            for chain, usdc in chain_to_usdc.items():
+                chain_balances[chain] = ChainBalance(
+                    chain=chain,
+                    usdc_balance=usdc,
+                    token_balances=chain_to_tokens.get(chain, {})
+                )
+
+            # If no explicit USDC found but tokens exist, still create entries with 0 USDC to reflect chains present
+            if not chain_balances and chain_to_tokens:
+                for chain, token_bal in chain_to_tokens.items():
                     chain_balances[chain] = ChainBalance(
                         chain=chain,
-                        usdc_balance=usdc_balance,
-                        token_balances=token_balances
+                        usdc_balance=0.0,
+                        token_balances=token_bal
                     )
             
             return chain_balances
-            
         except Exception as e:
-            logger.error(f"Error parsing competition balances: {e}")
+            logger.error(f"Error parsing competition portfolio: {e}")
             return {}
     
     # CMC removed
@@ -400,23 +364,51 @@ class CompetitionAgent:
             return 'ethereum'
     
     def create_trading_pairs(self) -> List[Dict]:
-        """Create trading pairs for Binance symbols (USDC-Token)"""
+        """Create trading pairs based on tokens in balances using TOKEN_SYMBOL_MAP"""
         trading_pairs = []
-        chain = 'ethereum'
-        if chain in self.chain_balances:
-            chain_balance = self.chain_balances[chain]
-            for symbol in self.symbols:
-                pair = {
-                    'base': 'USDC',
-                    'quote': symbol,
-                    'symbol': f"USDC-{symbol}",
-                    'chain': chain,
-                    'base_balance': chain_balance.usdc_balance,
-                    'quote_balance': chain_balance.token_balances.get(symbol, 0.0),
-                    'entry_price': 0.0,
-                    'price': 0.0
-                }
-                trading_pairs.append(pair)
+        
+        # Process all chains and their tokens
+        for chain_name, chain_balance in self.chain_balances.items():
+            # Add USDC pairs for tokens that are in our mapping
+            for token_symbol, token_amount in chain_balance.token_balances.items():
+                if token_symbol in TOKEN_SYMBOL_MAP:
+                    binance_symbol = TOKEN_SYMBOL_MAP[token_symbol]
+                    pair = {
+                        'base': 'USDC',
+                        'quote': token_symbol,
+                        'symbol': f"USDC-{token_symbol}",
+                        'binance_symbol': binance_symbol,
+                        'chain': chain_name,
+                        'base_balance': chain_balance.usdc_balance,
+                        'quote_balance': token_amount,
+                        'entry_price': 0.0,
+                        'price': 0.0
+                    }
+                    trading_pairs.append(pair)
+                    logger.info(f"Created trading pair: USDC-{token_symbol} on {chain_name} (Binance: {binance_symbol})")
+                else:
+                    logger.warning(f"Skipping token {token_symbol} - not in TOKEN_SYMBOL_MAP")
+        
+        # Ensure we have at least ETHUSDT pair if no tokens found
+        if not trading_pairs:
+            logger.warning("No trading pairs created from balances, adding default ETHUSDT pair")
+            default_chain = list(self.chain_balances.keys())[0] if self.chain_balances else 'ethereum'
+            default_balance = self.chain_balances.get(default_chain, ChainBalance(chain=default_chain, usdc_balance=10000.0, token_balances={}))
+            
+            pair = {
+                'base': 'USDC',
+                'quote': 'ETH',
+                'symbol': 'USDC-ETH',
+                'binance_symbol': 'ETHUSDT',
+                'chain': default_chain,
+                'base_balance': default_balance.usdc_balance,
+                'quote_balance': 0.0,
+                'entry_price': 0.0,
+                'price': 0.0
+            }
+            trading_pairs.append(pair)
+            logger.info(f"Created default trading pair: USDC-ETH on {default_chain} (Binance: ETHUSDT)")
+        
         logger.info(f"Created {len(trading_pairs)} trading pairs")
         return trading_pairs
     
@@ -553,10 +545,10 @@ class CompetitionAgent:
                     base=pair['quote'],
                     quote='USDC',
                     side='sell',
-                    amount=amount,
+                amount=amount,
                     slippage=slippage,
                     reason="Competition Trading Signal"
-                )
+            )
             
             if result and result.get('success', False):
                 # Update local balances
@@ -715,7 +707,7 @@ class CompetitionAgent:
                     # TP/SL check
                     # Update current price from latest data
                     if pair['quote'] in self.market_data and len(self.market_data[pair['quote']]) > 0:
-                        pair['price'] = self.market_data[pair['quote']].iloc[-1].get('close', pair.get('price', 0.0))
+                        pair['price'] = float(self.market_data[pair['quote']].iloc[-1].get('close', pair.get('price', 0.0)))
                     current_price = pair.get('price', 0.0)
                     position_size = pair.get('quote_balance', 0.0)
                     entry_price = pair.get('entry_price', 0.0)
@@ -790,7 +782,7 @@ class CompetitionAgent:
             if close_all:
                 logger.info("Closing all positions...")
                 self.close_all_positions()
-                return
+            return
         
             logger.info("Initialization complete. Starting trading loop...")
             logger.info(f"Trading {len(self.trading_pairs)} pairs across {len(self.chain_balances)} chains")
@@ -816,7 +808,6 @@ class CompetitionAgent:
                 except Exception as e:
                     logger.error(f"Error in main loop: {e}")
                     time.sleep(60)  # Wait before retrying
-                    continue
             
             logger.info("Competition Agent stopped")
             
@@ -824,17 +815,11 @@ class CompetitionAgent:
             logger.error(f"Fatal error in competition agent: {e}")
 
 def main():
-    """Main entry point"""
-    parser = argparse.ArgumentParser(description='Competition-Ready Trading Agent')
-    parser.add_argument('--mode', choices=['sandbox', 'competition'], default='sandbox',
-                       help='Trading mode (default: sandbox)')
-    parser.add_argument('--close-all', action='store_true',
-                       help='Close all positions and exit')
-    
+    """Main entry point (competition mode only)"""
+    parser = argparse.ArgumentParser(description='Competition-Ready Trading Agent (competition mode only)')
+    parser.add_argument('--close-all', action='store_true', help='Close all positions and exit')
     args = parser.parse_args()
-    
-    # Create and run agent
-    agent = CompetitionAgent(mode=args.mode)
+    agent = CompetitionAgent()
     agent.run(close_all=args.close_all)
 
 if __name__ == "__main__":
